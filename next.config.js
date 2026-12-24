@@ -7,6 +7,10 @@ const nextConfig = {
         source: '/blog/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'index, follow' }],
       },
+      {
+        source: '/projects/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'index, follow' }],
+      },
     ]
   },
   i18n: {

@@ -7,6 +7,7 @@ export interface Project {
     logos: string[];
     gallery?: string;
     sequence?: number;
+    seoTitle?: string;
     slug: string;
   };
   

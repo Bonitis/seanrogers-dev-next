@@ -38,29 +38,31 @@ const ProjectSlug: NextPage<{ project: ProjectPage }> = ({ project }) => {
   const thumbnailUrl = siteUrlFor(
     `/assets/screenshots/${project.thumbnail}.png`
   )
+  const pageTitle = project.seoTitle
+    ? `${project.seoTitle} - Sean Rogers`
+    : `${project.title} - Sean Rogers dev portfolio`
 
   return (
     <>
       <Head>
-        <title>{`${project.title} - Sean Rogers dev portfolio`}</title>
+        <title>{pageTitle}</title>
         <meta name="description" content={project.description} />
         <meta name="keywords" content={project.stack.split(' | ').join(',')} />
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large"
+        />
+        <link rel="publisher" href={siteUrlFor('/')} />
         <link rel="canonical" href={projectUrl} />
         <meta property="og:url" content={projectUrl} />
         <meta property="og:type" content="article" />
-        <meta
-          property="og:title"
-          content={`${project.title} - Sean Rogers dev portfolio`}
-        />
+        <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={project.description} />
         <meta property="og:image" content={thumbnailUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta property="twitter:domain" content="seanrogers.dev" />
         <meta property="twitter:url" content={projectUrl} />
-        <meta
-          name="twitter:title"
-          content={`${project.title} - Sean Rogers dev portfolio`}
-        />
+        <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={project.description} />
         <meta name="twitter:image" content={thumbnailUrl}></meta>
         <link rel="icon" href="/favicon.ico" />

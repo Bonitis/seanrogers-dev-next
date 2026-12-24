@@ -1,7 +1,8 @@
 ---
 title: gERP
 slug: gerp
-description: gERP is a generated ERP that gets built around the way a business works. You describe how the business runs and an AI agent sets up the lists, workflows and reports for you to approve.
+description: gERP is a generated ERP built around the way a business works. Describe how it runs and an AI agent sets up the lists, workflows and reports for you.
+seoTitle: gERP, a generated ERP built around your business
 stack: typescript | react | node | postgres | stripe | posthog
 thumbnail: gerp-home
 gallery: gerp-batches-board, gerp-batch, gerp-change, gerp-mobile
