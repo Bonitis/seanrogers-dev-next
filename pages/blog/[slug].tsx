@@ -18,6 +18,8 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
     description: post.description,
     datePublished: post.date,
     author: { '@type': 'Person', name: post.author, url: `${siteUrl}/` },
+    publisher: { '@type': 'Person', name: post.author, url: `${siteUrl}/` },
+    ...(post.keywords ? { keywords: post.keywords } : {}),
     image,
     mainEntityOfPage: url,
     url,
@@ -30,6 +32,14 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
         <title>{title}</title>
         <meta name="description" content={post.description} />
         <meta name="author" content={post.author} />
+        {post.keywords ? (
+          <meta name="keywords" content={post.keywords} />
+        ) : null}
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large"
+        />
+        <link rel="publisher" href={`${siteUrl}/`} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={url} />
         <meta property="og:url" content={url} />

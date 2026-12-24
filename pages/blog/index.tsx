@@ -3,7 +3,7 @@ import Head from 'next/head'
 import PostList from '@/components/PostList'
 import { PostSummary } from '@/interfaces/post'
 import { getPostSummaries } from '@/lib/posts'
-import { siteUrlFor } from '@/lib/site'
+import { siteUrl, siteUrlFor } from '@/lib/site'
 
 const TITLE = 'Blog - Sean Rogers'
 const DESCRIPTION =
@@ -15,6 +15,12 @@ const Blog: NextPage<{ posts: PostSummary[] }> = ({ posts }) => {
       <Head>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
+        <meta
+          name="keywords"
+          content="Sean Rogers, blog, software engineering, AI agents, Claude"
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="publisher" href={`${siteUrl}/`} />
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href={siteUrlFor('/blog')} />
         <meta property="og:url" content={siteUrlFor('/blog')} />

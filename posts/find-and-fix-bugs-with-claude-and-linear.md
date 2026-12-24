@@ -5,6 +5,7 @@ date: '2026-12-16'
 author: Sean Rogers
 image: /assets/blog/robot-and-bug.png
 imageAlt: A robot next to a bug
+keywords: Claude, Linear, AI agents, scheduled tasks, automated QA, bug fixes, pull requests, PostHog, gERP
 ---
 
 Using a couple of scheduled tasks and [Linear](https://linear.app), I have built a self-driving loop that finds and fixes bugs in my product, and it all runs locally. One agent acts as a user and records bugs and frustrations. Another agent picks them up, fixes them, and opens pull requests. gERP is pre-launch, so all of this happens before a customer ever sees the problem.

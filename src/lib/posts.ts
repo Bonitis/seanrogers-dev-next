@@ -9,7 +9,7 @@ import {
   PostSummary,
 } from '@/interfaces/post'
 
-const REQUIRED: (keyof PostAttributes)[] = [
+const REQUIRED: Exclude<keyof PostAttributes, 'keywords'>[] = [
   'title',
   'description',
   'date',
@@ -68,6 +68,7 @@ const readPost = async (filename: string): Promise<Post> => {
     author: attributes.author,
     image: attributes.image,
     imageAlt: attributes.imageAlt,
+    ...(attributes.keywords ? { keywords: attributes.keywords } : {}),
     blocks: toBlocks(body),
   }
 }

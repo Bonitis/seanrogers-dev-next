@@ -5,6 +5,7 @@ export interface PostAttributes {
   author: string
   image: string
   imageAlt: string
+  keywords?: string
 }
 
 export interface PostSummary extends PostAttributes {
