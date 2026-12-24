@@ -2,6 +2,8 @@
 title: Push the Pace
 slug: push-the-pace
 description: Push the Pace is a real-time group fitness analytics platform with in-class leaderboard.
+seoTitle: Push the Pace, real-time group fitness analytics
+seoDescription: Push the Pace is a real-time group fitness analytics platform that captures heart rate data in class and shows live stats on a leaderboard.
 stack: javascript | node | react | redux | firebase | raspberrypi | bluetooth
 thumbnail: push-the-pace-class
 gallery: ptp-workout-data, ptp-workout-setup, ptp-workout-complete

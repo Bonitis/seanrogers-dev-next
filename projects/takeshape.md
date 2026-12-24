@@ -2,6 +2,7 @@
 title: TakeShape
 slug: takeshape
 description: TakeShape is an api mesh which allows you to combine common services or any arbitrary api into a single graphql api.
+seoTitle: TakeShape, an API mesh behind a single GraphQL API
 stack: typescript | node | react | redux | materialui | graphql | lambda | dynamodb
 thumbnail: takeshape-api-explorer
 gallery: takeshape-edit-content, takeshape-version-control

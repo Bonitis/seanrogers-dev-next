@@ -41,12 +41,13 @@ const ProjectSlug: NextPage<{ project: ProjectPage }> = ({ project }) => {
   const pageTitle = project.seoTitle
     ? `${project.seoTitle} - Sean Rogers`
     : `${project.title} - Sean Rogers dev portfolio`
+  const pageDescription = project.seoDescription || project.description
 
   return (
     <>
       <Head>
         <title>{pageTitle}</title>
-        <meta name="description" content={project.description} />
+        <meta name="description" content={pageDescription} />
         <meta name="keywords" content={project.stack.split(' | ').join(',')} />
         <meta
           name="robots"
@@ -57,13 +58,13 @@ const ProjectSlug: NextPage<{ project: ProjectPage }> = ({ project }) => {
         <meta property="og:url" content={projectUrl} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={project.description} />
+        <meta property="og:description" content={pageDescription} />
         <meta property="og:image" content={thumbnailUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta property="twitter:domain" content="seanrogers.dev" />
         <meta property="twitter:url" content={projectUrl} />
         <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={project.description} />
+        <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={thumbnailUrl}></meta>
         <link rel="icon" href="/favicon.ico" />
       </Head>

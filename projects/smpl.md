@@ -2,6 +2,7 @@
 title: smpl
 slug: smpl
 description: smpl is a coworking space management platform that provides everything a coworking owner needs to run their business.
+seoTitle: smpl, a coworking space management platform
 stack: javascript | node | react | redux | materialui | firebase | stripe | zapier
 thumbnail: smpl-members
 gallery: smpl-profile, smpl-edit-resource, smpl-edit-plans

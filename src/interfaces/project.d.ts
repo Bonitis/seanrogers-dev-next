@@ -8,6 +8,7 @@ export interface Project {
     gallery?: string;
     sequence?: number;
     seoTitle?: string;
+    seoDescription?: string;
     slug: string;
   };
   

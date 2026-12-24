@@ -2,6 +2,7 @@
 title: Visualized Engineering
 slug: visualized-engineering
 description: An interactive Wolfram-Alpha-inspired site for mechanical engineering — drag a slider, watch the diagram animate and the equations show their work.
+seoTitle: Visualized Engineering, hands-on engineering concepts
 stack: typescript | react | tanstack | vite | shadcn
 thumbnail: visualized-pipe-flow
 gallery: visualized-home, visualized-truss, visualized-formula-trace, visualized-pid, visualized-pid-formal-math
