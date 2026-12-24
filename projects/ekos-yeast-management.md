@@ -2,7 +2,7 @@
 title: Ekos Yeast Management
 slug: ekos-yeast-management
 description: Yeast is the most important ingredient in beer production. Tracking metrics across generations and estimating cost distribution is critical to an efficient brewery.
-seoTitle: Ekos Yeast Management, tracking yeast over generations
+seoTitle: Ekos Yeast Management, tracking yeast generations
 seoDescription: Yeast is the most important ingredient in beer. Tracking its metrics across generations and spreading its cost is critical to an efficient brewery.
 stack: typescript | react | webpack | styledcomponents | dotnet
 thumbnail: ekos-yeast-management

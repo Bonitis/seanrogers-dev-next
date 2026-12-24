@@ -5,7 +5,7 @@ import { PostSummary } from '@/interfaces/post'
 import { getPostSummaries } from '@/lib/posts'
 import { siteUrl, siteUrlFor } from '@/lib/site'
 
-const TITLE = 'Blog - Sean Rogers'
+const TITLE = 'Blog - Sean Rogers on building software with AI agents'
 const DESCRIPTION =
   'Articles by Sean Rogers on building software with AI agents, and what I learn along the way.'
 

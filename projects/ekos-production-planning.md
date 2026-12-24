@@ -2,7 +2,7 @@
 title: Ekos Production Planning
 slug: ekos-production-planning
 description: Brewers use Ekos to plan their brewing schedules and treat an empty fermenter as lost revenue. Easy drag-and-drop scheduling helped streamline their planning process.
-seoTitle: Ekos Production Planning, drag-and-drop brew scheduling
+seoTitle: Ekos Production Planning, drag-and-drop scheduling
 seoDescription: Brewers plan their brewing schedules in Ekos, where an empty fermenter is lost revenue. Drag-and-drop scheduling streamlined their planning.
 stack: typescript | react | webpack | styledcomponents | reactdnd | dotnet
 thumbnail: ekos-production-planner

@@ -8,7 +8,8 @@ import { getPost, getPosts } from '@/lib/posts'
 import { siteUrl, siteUrlFor } from '@/lib/site'
 
 const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
-  const title = `${post.title} - Sean Rogers`
+  const fullTitle = `${post.title} - Sean Rogers`
+  const title = fullTitle.length > 65 ? post.title : fullTitle
   const url = siteUrlFor(`/blog/${post.slug}`)
   const image = siteUrlFor(post.image)
   const structuredData = JSON.stringify({

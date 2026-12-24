@@ -2,7 +2,7 @@
 title: The Wed Clique
 slug: the-wed-clique
 description: The Wed Clique is a platform for discovering and hiring wedding vendors.
-seoTitle: The Wed Clique, a way to find and hire wedding vendors
+seoTitle: The Wed Clique, find and hire wedding vendors
 seoDescription: The Wed Clique is a platform for discovering and hiring wedding vendors, built so couples can find, hire and pay all of their vendors in one place.
 stack: typescript | node | react | sass | graphql | postgres
 thumbnail: the-wed-clique-home
