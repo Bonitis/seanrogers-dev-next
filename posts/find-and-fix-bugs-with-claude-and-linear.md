@@ -1,6 +1,6 @@
 ---
 title: How I use Claude and Linear for self-driving bug fixes
-description: My self-driving loop uses two Claude scheduled tasks. One tests my custom ERP and files bugs in Linear, and the other opens pull requests. Prompts included.
+description: My self-driving loop uses two Claude scheduled tasks. One tests my ERP and files bugs in Linear, and the other opens pull requests. Prompts included.
 date: '2026-12-16'
 author: Sean Rogers
 image: /assets/blog/robot-and-bug.png
