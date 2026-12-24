@@ -5,12 +5,9 @@ import Link from 'next/link'
 import path from 'path'
 import parseFrontMatter from 'front-matter'
 import { promises as fs } from 'fs'
-import PostList from '@/components/PostList'
 import StackLogos from '@/components/StackLogos'
 import { Button } from '@/components/ui/button'
-import { getPostSummaries } from '@/lib/posts'
 import { siteUrl, siteUrlFor } from '@/lib/site'
-import { PostSummary } from '@/interfaces/post'
 import {
   ProjectMarkdownAttributes,
   ProjectPage,
@@ -25,10 +22,7 @@ const sortProjects = (a: ProjectPage, b: ProjectPage) => {
 const DESCRIPTION =
   'A self-taught software engineer and ex-founder ready to help you build your next project.'
 
-const Home: NextPage<{ projects: ProjectPage[]; posts: PostSummary[] }> = ({
-  projects,
-  posts,
-}) => {
+const Home: NextPage<{ projects: ProjectPage[] }> = ({ projects }) => {
   return (
     <>
       <Head>
@@ -82,20 +76,6 @@ const Home: NextPage<{ projects: ProjectPage[]; posts: PostSummary[] }> = ({
               {DESCRIPTION}
             </p>
           </div>
-        </div>
-      </div>
-      <div className="mx-auto mb-16 w-full md:w-10/12">
-        <h2 className="mb-8 mt-2 text-center text-2xl font-light dark:text-white">
-          Blog
-        </h2>
-        <div className="mx-8 max-w-5xl md:mx-auto">
-          <PostList posts={posts.slice(0, 3)} />
-          <Link
-            href="/blog"
-            className="mt-6 inline-block font-bold text-indigo-800 hover:underline dark:text-indigo-200"
-          >
-            All articles &rarr;
-          </Link>
         </div>
       </div>
       <div className="mx-auto w-full md:w-10/12">
@@ -174,10 +154,7 @@ export async function getServerSideProps() {
   })
 
   return {
-    props: {
-      projects: await Promise.all(projects),
-      posts: await getPostSummaries(),
-    },
+    props: { projects: await Promise.all(projects) },
   }
 }
 
