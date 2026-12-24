@@ -70,12 +70,20 @@ function MyApp({ Component, pageProps }: AppProps) {
       <TooltipProvider delayDuration={150}>
       <div className="relative bg-white transition-colors dark:bg-slate-900">
         <nav className="mx-auto mb-8 flex h-16 w-10/12 max-w-5xl items-center justify-between py-4 text-slate-800 dark:text-white">
-          <Link
-            href="/"
-            className="rounded p-1 hover:bg-slate-200 dark:hover:bg-slate-700"
-          >
-            Home
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="rounded p-1 hover:bg-slate-200 dark:hover:bg-slate-700"
+            >
+              Home
+            </Link>
+            <Link
+              href="/blog"
+              className="rounded p-1 hover:bg-slate-200 dark:hover:bg-slate-700"
+            >
+              Blog
+            </Link>
+          </div>
           <div className="flex items-center gap-2">
             <Button asChild variant="outline">
               <Link href="/contact">Get in Touch</Link>
