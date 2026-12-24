@@ -7,7 +7,7 @@ image: /assets/blog/robot-and-bug.png
 imageAlt: A robot next to a bug
 ---
 
-Using a couple of scheduled tasks and Linear, I have built a self-driving loop that finds and fixes bugs in my product, and it all runs locally. One agent acts as a user and records bugs and frustrations. Another agent picks them up, fixes them, and opens pull requests. gERP is pre-launch, so all of this happens before a customer ever sees the problem.
+Using a couple of scheduled tasks and [Linear](https://linear.app), I have built a self-driving loop that finds and fixes bugs in my product, and it all runs locally. One agent acts as a user and records bugs and frustrations. Another agent picks them up, fixes them, and opens pull requests. gERP is pre-launch, so all of this happens before a customer ever sees the problem.
 
 There isn't much to it besides the two prompts. I put generic versions of both at the bottom of this post, along with the setup steps.
 
@@ -19,7 +19,7 @@ The issues that don't often get caught come from messy data growing over time, a
 
 ## How it works
 
-Both agents are scheduled tasks in the Claude desktop app. The first one runs on weekdays at 9, 12, and 3. It opens my product in Chrome and works as a customer for about 20 minutes. When something is broken or just annoying, it uses the feedback form in my product, the same one my customers will use. The form creates an issue in Linear with a link to the PostHog session and the page where it happened.
+Both agents are scheduled tasks in the [Claude](https://claude.com) desktop app. The first one runs on weekdays at 9, 12, and 3. It opens my product in Chrome and works as a customer for about 20 minutes. When something is broken or just annoying, it uses the feedback form in my product, the same one my customers will use. The form creates an issue in Linear with a link to the PostHog session and the page where it happened.
 
 The second one runs every night. It goes through the open issues in Linear and opens a pull request for each one it can fix. The loop is self-driving up to that point, and every pull request still gets a review before it merges.
 
