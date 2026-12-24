@@ -1,17 +1,17 @@
 ---
-title: How we use Claude and Linear for self-driving bug fixes
-description: Our self-driving loop uses two Claude scheduled tasks. One tests our custom ERP and files bugs in Linear, and the other opens pull requests. Prompts included.
+title: How I use Claude and Linear for self-driving bug fixes
+description: My self-driving loop uses two Claude scheduled tasks. One tests my custom ERP and files bugs in Linear, and the other opens pull requests. Prompts included.
 date: '2026-12-16'
 author: Sean Rogers
 image: /assets/blog/robot-and-bug.png
 imageAlt: A robot next to a bug
 ---
 
-Using a couple of scheduled tasks and Linear, we have built a self-driving loop that finds and fixes bugs in our product, and it all runs locally. One agent acts as a user and records bugs and frustrations. Another agent picks them up, fixes them, and opens pull requests. We are pre-launch, so all of this happens before a customer ever sees the problem.
+Using a couple of scheduled tasks and Linear, I have built a self-driving loop that finds and fixes bugs in my product, and it all runs locally. One agent acts as a user and records bugs and frustrations. Another agent picks them up, fixes them, and opens pull requests. gERP is pre-launch, so all of this happens before a customer ever sees the problem.
 
 There isn't much to it besides the two prompts. I put generic versions of both at the bottom of this post, along with the setup steps.
 
-## Why we built it
+## Why I built it
 
 Seeded data and automated tests can find bugs, but they don't act like a human. Old-school manual QA used to find the human problems, but it didn't act like the customer. This is the ultimate version of shifting left: put a customer in your testing.
 
@@ -19,7 +19,7 @@ The issues that don't often get caught come from messy data growing over time, a
 
 ## How it works
 
-Both agents are scheduled tasks in the Claude desktop app. The first one runs on weekdays at 9, 12, and 3. It opens our product in Chrome and works as a customer for about 20 minutes. When something is broken or just annoying, it uses the feedback form in our product, the same one our customers will use. The form creates an issue in Linear with a link to the PostHog session and the page where it happened.
+Both agents are scheduled tasks in the Claude desktop app. The first one runs on weekdays at 9, 12, and 3. It opens my product in Chrome and works as a customer for about 20 minutes. When something is broken or just annoying, it uses the feedback form in my product, the same one my customers will use. The form creates an issue in Linear with a link to the PostHog session and the page where it happened.
 
 The second one runs every night. It goes through the open issues in Linear and opens a pull request for each one it can fix. The loop is self-driving up to that point, and every pull request still gets a review before it merges.
 
@@ -32,21 +32,21 @@ The second one runs every night. It goes through the open issues in Linear and o
       +---------------- uses the new version the next day -------------+
 ```
 
-Everything between the two agents goes through Linear, so we can edit or cancel an issue before the second one gets to it.
+Everything between the two agents goes through Linear, so I can edit or cancel an issue before the second one gets to it.
 
 ## Acting as a user
 
-Most of the work went into the first prompt. We made up a company with five employees who have different jobs, and the prompt describes what each of them does in a normal week. In the morning the agent might be the person on the floor entering readings. By 3:00 it is the bookkeeper sending invoices and chasing late payments.
+Most of the work went into the first prompt. I made up a company with five employees who have different jobs, and the prompt describes what each of them does in a normal week. In the morning the agent might be the person on the floor entering readings. By 3:00 it is the bookkeeper sending invoices and chasing late payments.
 
-The app holds the state of the business, so each run picks up where the last one left off. If something needs to be finished later, the agent creates a task for itself in the app. Real data is messy, so we ask for some of that too, like typos it has to go back and fix or a delivery that shows up short.
+The app holds the state of the business, so each run picks up where the last one left off. If something needs to be finished later, the agent creates a task for itself in the app. Real data is messy, so I ask for some of that too, like typos it has to go back and fix or a delivery that shows up short.
 
-If the agent doesn't know how something is done in that industry, it has to look it up before doing it or telling us the app is wrong. We also have it open a report on every run and check two of the numbers by hand.
+If the agent doesn't know how something is done in that industry, it has to look it up before doing it or telling me the app is wrong. I also have it open a report on every run and check two of the numbers by hand.
 
 This is one of the reports it sent, shortened a bit:
 
 > I can't put a second order on a delivery run. I added the first stop fine. After that the order picker is gone. I pressed Save and new and it added the same order a second time without saying so, so the driver would have gone to the same place twice. A run has 8 to 15 stops, so I expected to be asked every time.
 
-The agent only writes the description. Our feedback form adds the PostHog session, the page, the app version, and any recent errors on its own. The second agent gets all of that when it looks for the cause, and so would we if a customer had sent it.
+The agent only writes the description. My feedback form adds the PostHog session, the page, the app version, and any recent errors on its own. The second agent gets all of that when it looks for the cause, and so would I if a customer had sent it.
 
 ## Fixing the issues
 
@@ -54,21 +54,21 @@ The nightly agent works through the issues one at a time, starting with the high
 
 If it can't figure out the cause, it is not allowed to guess. It leaves a comment with what it checked and what it still needs to know.
 
-We saw this work with a bug where the title field on a new task would lose a letter. The first night, the agent couldn't find anything in the code that would cause it, so it left four questions on the issue. The next morning the workday agent ran into the same bug, and this time it reported that the missing letter was always the 52nd character.
+I saw this work with a bug where the title field on a new task would lose a letter. The first night, the agent couldn't find anything in the code that would cause it, so it left four questions on the issue. The next morning the workday agent ran into the same bug, and this time it reported that the missing letter was always the 52nd character.
 
-That night the fixing agent used that, along with an error from the PostHog session, to find the cause. A text editor next to the title field was queueing an extra update on every keystroke. If there is no pause between keystrokes, the UI library throws an error after 50 of them and that letter is lost. We haven't confirmed that a person could type fast enough to trigger it, but it was a real bug and I doubt we would have found it ourselves.
+That night the fixing agent used that, along with an error from the PostHog session, to find the cause. A text editor next to the title field was queueing an extra update on every keystroke. If there is no pause between keystrokes, the UI library throws an error after 50 of them and that letter is lost. I haven't confirmed that a person could type fast enough to trigger it, but it was a real bug and I doubt I would have found it myself.
 
 In the first two days with the current prompts, the workday agent reported 20 problems. Two were duplicates, 13 ended up with a pull request, four were fixed separately, and one was sent back with questions.
 
 ## What didn't work
 
-The first version kept its findings in a markdown file in the repo. It grew to over 1,200 lines before we deleted it and moved everything to the app and Linear.
+The first version kept its findings in a markdown file in the repo. It grew to over 1,200 lines before I deleted it and moved everything to the app and Linear.
 
 The fake company was also way too small. With about one product and one customer, the agent never ran into the problems that come with having a lot of data. The prompt now describes a realistic size for the business, and the agent adds to it on each run until it gets there.
 
-Linear got noisy. At one point we asked an agent to file four issues and it filed 24, all of which went to Slack. We also had duplicates, so the workday agent now reads the open and recently closed issues before it reports anything.
+Linear got noisy. At one point I asked an agent to file four issues and it filed 24, all of which went to Slack. I also had duplicates, so the workday agent now reads the open and recently closed issues before it reports anything.
 
-There are downsides to running this locally. We lost a full day because Chrome was signed out and the agent isn't allowed to type a password. We also hit our usage limit one morning and three hourly runs failed in a row. We now do three longer runs a day.
+There are downsides to running this locally. I lost a full day because Chrome was signed out and the agent isn't allowed to type a password. I also hit my usage limit one morning and three hourly runs failed in a row. I now do three longer runs a day.
 
 ## Set it up yourself
 
@@ -76,7 +76,7 @@ You will need the Claude desktop app, Linear (or another issue tracker Claude ca
 
 1. Set up the test account with example.com email addresses and no payment details. It shouldn't have access to anything that belongs to a real customer.
 2. Connect Linear to Claude. [Linear's docs](https://linear.app/docs/mcp) have the steps.
-3. Create a local scheduled task with prompt 1. The [Claude docs](https://code.claude.com/docs/en/desktop-scheduled-tasks) have the current steps, including how to set a custom schedule and what happens when your computer is asleep. Ours runs at 9, 12, and 3 on weekdays.
+3. Create a local scheduled task with prompt 1. The [Claude docs](https://code.claude.com/docs/en/desktop-scheduled-tasks) have the current steps, including how to set a custom schedule and what happens when your computer is asleep. Mine runs at 9, 12, and 3 on weekdays.
 4. Run it once while you watch and approve the tools it needs, so that it doesn't get stuck waiting on a permission prompt later.
 5. Read the first few reports and adjust the prompt until they are useful.
 6. Create a second task with prompt 2 that runs every night.
@@ -164,6 +164,6 @@ List each issue with its outcome and link, then anything that needs a person.
 
 ## Where to start
 
-Start with just the workday agent and read everything it sends you for a few days. Our first version wasn't very good, and yours will probably need a few rounds too. Once the reports are useful, add the nightly agent.
+Start with just the workday agent and read everything it sends you for a few days. My first version wasn't very good, and yours will probably need a few rounds too. Once the reports are useful, add the nightly agent.
 
-The product we are testing is [gERP](https://www.getgerp.com). You tell it how your business works, and it builds you an ERP with the records, steps, and reports you need. When something about the business changes, you describe the change and it updates the system.
+The product I am testing is [gERP](https://www.getgerp.com). You tell it how your business works, and it builds you an ERP with the records, steps, and reports you need. When something about the business changes, you describe the change and it updates the system.

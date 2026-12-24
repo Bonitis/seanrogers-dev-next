@@ -20,4 +20,4 @@ The planner is what sets all of this up. Setup is a conversation where you descr
 
 Changing a system that is already live turned out to be the hard part. During our own testing, a small change to how orders were structured published cleanly, and afterwards every existing order showed a total of $0.00 because the old data had not been carried over. Now every change is tried against the real records first. Simple additions go live right away, and anything that could lose or reshape data waits for the owner to approve it.
 
-I also write about how gERP gets built. The first post is about [how we use Claude and Linear for self-driving bug fixes](/blog/find-and-fix-bugs-with-claude-and-linear).
+I also write about how gERP gets built. The first post is about [how I use Claude and Linear for self-driving bug fixes](/blog/find-and-fix-bugs-with-claude-and-linear).

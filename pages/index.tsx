@@ -20,7 +20,7 @@ const sortProjects = (a: ProjectPage, b: ProjectPage) => {
 }
 
 const DESCRIPTION =
-  'A self-taught software engineer and ex-founder ready to help you build your next project.'
+  'A self-taught software engineer and ex-founder building stuff on the web.'
 
 const Home: NextPage<{ projects: ProjectPage[] }> = ({ projects }) => {
   return (

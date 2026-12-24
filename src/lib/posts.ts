@@ -2,7 +2,12 @@ import { promises as fs } from 'fs'
 import path from 'path'
 import parseFrontMatter from 'front-matter'
 import { marked } from 'marked'
-import { Post, PostAttributes, PostSummary } from '@/interfaces/post'
+import {
+  Post,
+  PostAttributes,
+  PostBlock,
+  PostSummary,
+} from '@/interfaces/post'
 
 const REQUIRED: (keyof PostAttributes)[] = [
   'title',
@@ -12,6 +17,31 @@ const REQUIRED: (keyof PostAttributes)[] = [
   'image',
   'imageAlt',
 ]
+
+const toBlocks = (body: string): PostBlock[] => {
+  const tokens = marked.lexer(body)
+  const blocks: PostBlock[] = []
+  let pending: typeof tokens[number][] = []
+
+  const flush = () => {
+    if (pending.length < 1) return
+    const html = marked.parser(Object.assign(pending, { links: tokens.links }))
+    if (html.trim()) blocks.push({ type: 'html', html })
+    pending = []
+  }
+
+  tokens.forEach((token) => {
+    if (token.type === 'code') {
+      flush()
+      blocks.push({ type: 'code', code: token.text, lang: token.lang || '' })
+    } else {
+      pending.push(token)
+    }
+  })
+  flush()
+
+  return blocks
+}
 
 const readPost = async (filename: string): Promise<Post> => {
   const postsDirectory = path.join(process.cwd(), 'posts')
@@ -38,7 +68,7 @@ const readPost = async (filename: string): Promise<Post> => {
     author: attributes.author,
     image: attributes.image,
     imageAlt: attributes.imageAlt,
-    html: marked(body),
+    blocks: toBlocks(body),
   }
 }
 
@@ -57,7 +87,7 @@ export const getPosts = async (): Promise<Post[]> => {
 export const getPostSummaries = async (): Promise<PostSummary[]> => {
   const posts = await getPosts()
 
-  return posts.map(({ html, ...summary }) => summary)
+  return posts.map(({ blocks, ...summary }) => summary)
 }
 
 export const getPost = async (slug: string): Promise<Post | null> => {

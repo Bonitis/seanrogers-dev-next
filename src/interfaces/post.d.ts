@@ -11,6 +11,10 @@ export interface PostSummary extends PostAttributes {
   slug: string
 }
 
+export type PostBlock =
+  | { type: 'html'; html: string }
+  | { type: 'code'; code: string; lang: string }
+
 export interface Post extends PostSummary {
-  html: string
+  blocks: PostBlock[]
 }

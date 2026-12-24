@@ -1,6 +1,7 @@
 import type { GetStaticPropsContext, NextPage } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
+import CodeBlock from '@/components/CodeBlock'
 import { PostDate } from '@/components/PostList'
 import { Post } from '@/interfaces/post'
 import { getPost, getPosts } from '@/lib/posts'
@@ -54,13 +55,7 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
 
       <article className="mx-auto w-10/12 max-w-3xl text-slate-800 dark:text-white">
         <header>
-          <Link
-            href="/blog"
-            className="text-sm font-bold uppercase tracking-wide text-indigo-800 hover:underline dark:text-indigo-200"
-          >
-            Blog
-          </Link>
-          <h1 className="mt-4 text-4xl font-bold text-indigo-800 dark:text-white md:text-5xl">
+          <h1 className="text-4xl font-bold text-indigo-800 dark:text-white md:text-5xl">
             {post.title}
           </h1>
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
@@ -68,10 +63,18 @@ const BlogPost: NextPage<{ post: Post }> = ({ post }) => {
           </p>
         </header>
         <hr className="border-t-1 my-8 w-full border-solid border-slate-500" />
-        <div
-          className="prose max-w-none dark:prose-invert lg:prose-lg"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
+        <div className="prose max-w-none dark:prose-invert lg:prose-lg">
+          {post.blocks.map((block, index) =>
+            block.type === 'code' ? (
+              <CodeBlock key={index} code={block.code} lang={block.lang} />
+            ) : (
+              <div
+                key={index}
+                dangerouslySetInnerHTML={{ __html: block.html }}
+              />
+            )
+          )}
+        </div>
         <hr className="border-t-1 my-8 w-full border-solid border-slate-500" />
         <Link
           href="/blog"
